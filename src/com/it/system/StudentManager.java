@@ -43,6 +43,9 @@ public class StudentManager {
                 case "4":
                     statistics();
                     break;
+                case "5":
+                    delectStudent();
+                    break;
                 case "0":
                     System.out.println("再见！");
                     scanner.close();
@@ -60,6 +63,7 @@ public class StudentManager {
         System.out.println("  2. 查看全部学生");
         System.out.println("  3. 按学号查找");
         System.out.println("  4. 统计成绩");
+        System.out.println("  5. 删除学生");
         System.out.println("  0. 退出");
         System.out.println("====================================");
     }
@@ -151,5 +155,23 @@ public class StudentManager {
         System.out.println("平均分：" + sum / count);
         System.out.println("最高分：" + max);
         System.out.println("最低分：" + min);
+    }
+    private void delectStudent() {
+        System.out.println("删除学生");
+        System.out.print("输入学号：");
+        String id = scanner.nextLine().trim();
+        for (int i = 0; i < count; i++) {
+            if (students[i].getId().equals(id)) {
+                students[i] = null;
+                for (int j = i; j < count - 1; j++) {
+                    students[j] = students[j + 1];
+                }
+                students[count - 1] = null;
+                count--;
+                System.out.println("删除成功");
+                return;
+            }
+        }
+        System.out.println("没有找到");
     }
 }
