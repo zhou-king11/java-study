@@ -46,6 +46,10 @@ public class StudentManager {
                 case "5":
                     delectStudent();
                     break;
+                case "6":
+                    modifyStudent();
+                    break;
+
                 case "0":
                     System.out.println("再见！");
                     scanner.close();
@@ -64,6 +68,7 @@ public class StudentManager {
         System.out.println("  3. 按学号查找");
         System.out.println("  4. 统计成绩");
         System.out.println("  5. 删除学生");
+        System.out.println("  6. 修改学生成绩");
         System.out.println("  0. 退出");
         System.out.println("====================================");
     }
@@ -155,6 +160,27 @@ public class StudentManager {
         System.out.println("平均分：" + sum / count);
         System.out.println("最高分：" + max);
         System.out.println("最低分：" + min);
+    }
+    private void modifyStudent() {
+        System.out.println("修改学生成绩");
+        System.out.print("输入学号：");
+        String id = scanner.nextLine().trim();
+        for (int i = 0; i < count; i++) {
+            if (students[i].getId().equals(id)) {
+                System.out.print("输入新成绩：");
+                double score = Double.parseDouble(scanner.nextLine().trim());
+                students[i].setScore(score);
+                System.out.println("修改成功");
+                if(students[i].getScore()==score){
+                    System.out.println("修改成功");
+                }else {
+                    System.out.println("成绩必须在0-100之间，修改失败");
+                return;
+            }
+        }
+        System.out.println("没有找到");
+
+        }
     }
     private void delectStudent() {
         System.out.println("删除学生");
